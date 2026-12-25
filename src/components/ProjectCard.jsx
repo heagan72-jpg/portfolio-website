@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { isWebUrl, plain, roleLine } from '../data/links';
+import ProjectName from './ProjectName';
 import { STORIES, toneOf } from '../data/stories';
 
 export default function ProjectCard({ project }) {
@@ -13,6 +14,9 @@ export default function ProjectCard({ project }) {
   const checkEnds = () => {
     const { scrollLeft, clientWidth, scrollWidth } = stripRef.current;
     const next = { start: scrollLeft < 4, end: scrollLeft + clientWidth > scrollWidth - 4 };
+    // Drives the little bar that shows how far along the pictures are
+    stripRef.current.parentElement.style.setProperty('--seen', clientWidth / scrollWidth);
+    stripRef.current.parentElement.style.setProperty('--at', scrollLeft / scrollWidth);
     setEnds((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
   };
   const onPicture = (e, i) => {
@@ -24,8 +28,8 @@ export default function ProjectCard({ project }) {
   const move = (way) => stripRef.current.scrollBy({ left: way * stripRef.current.clientWidth * 0.9 });
 
   return (
-    <article id={project.id} className="project">
-      <div className={`gallery ${toneOf(project.id)}`}>
+    <article id={project.id} className={`project ${toneOf(project.id)}`}>
+      <div className="gallery">
         {project.video && <video className="gallery-video" src={project.video.src} poster={project.video.poster} controls preload="none" playsInline aria-label={`${project.name} film`} />}
         <div
           ref={stripRef}
@@ -47,19 +51,20 @@ export default function ProjectCard({ project }) {
             <button type="button" className="icon-btn" onClick={() => move(1)} disabled={ends.end} aria-label="Next pictures">
               <ChevronRight size={20} />
             </button>
+            <i className="gallery-bar" />
             <span>{images.length} {software ? 'screens' : 'photos'}</span>
           </div>
         )}
       </div>
 
       <div className="project-text">
-        <h2>{project.name}</h2>
+        <h2><ProjectName project={project} /></h2>
         <p className="project-role">{roleLine(project)}</p>
         <p>{plain(project.overview)}</p>
         {(isWebUrl(project.liveUrl) || isWebUrl(project.repoUrl)) && (
           <div className="btn-row">
-            {isWebUrl(project.liveUrl) && <a className="btn" href={project.liveUrl} target="_blank" rel="noreferrer">Try {project.name} <ExternalLink size={16} aria-hidden="true" /></a>}
-            {isWebUrl(project.repoUrl) && <a className="btn btn-quiet" href={project.repoUrl} target="_blank" rel="noreferrer">View code <ExternalLink size={16} aria-hidden="true" /></a>}
+            {isWebUrl(project.liveUrl) && <a className="btn" href={project.liveUrl} target="_blank" rel="noreferrer">Try {project.name} <ArrowUpRight size={20} aria-hidden="true" /></a>}
+            {isWebUrl(project.repoUrl) && <a className="btn btn-quiet" href={project.repoUrl} target="_blank" rel="noreferrer">View code <ArrowUpRight size={20} aria-hidden="true" /></a>}
           </div>
         )}
         {STORIES[project.id]?.map(([title, text]) => <div key={title} className="story"><h3>{title}</h3><p>{text}</p></div>)}

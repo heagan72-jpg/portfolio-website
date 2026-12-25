@@ -1,3 +1,7 @@
+import { XMAS } from './stories.js';
+
+const GUTLY = XMAS ? '/assets/gutly/xmas' : '/assets/gutly';
+
 export const codingMasteryData = [
   {
     id: "c",
@@ -422,16 +426,11 @@ export const projectsData = [
     techStack: ["JavaScript", "Firebase", "Vite", "Vercel", "Push notifications"],
     subtitle: "Web app",
     yearRole: "2026",
-    overview: "A friendly poop counter and gut health tracker that installs on your phone like an app. Log a visit in a few taps, watch your calendar fill up, and see what shapes your score. You can also add friends and battle for the best streak.",
-    keyResults: ["Calendar, streaks, and a gut health score", "Friends, chat, and head-to-head battles", "Accounts that sync across devices", "Daily reminders by push notification"],
+    overview: "A friendly poop counter and gut health tracker that installs on your phone like an app. Log a visit in two taps, watch your calendar fill up, and read in plain words how your gut is doing. You can also add friends, compare calendars and battle for the best streak.",
+    keyResults: ["Calendar, streaks, and a gut health score", "Friends, chat, and head-to-head battles", "Sign in with Google and use it on any device", "Snow and snowmen to play with at Christmas"],
     liveUrl: "https://gutly-app.vercel.app",
-    image: "/assets/gutly/gutly_home.jpg",
-    images: [
-      "/assets/gutly/gutly_home.jpg",
-      "/assets/gutly/gutly_calendar.jpg",
-      "/assets/gutly/gutly_insights.jpg",
-      "/assets/gutly/gutly_versus.jpg"
-    ]
+    image: `${GUTLY}/home.jpg`,
+    images: ["home", "calendar", "insights", "friends"].map((screen) => `${GUTLY}/${screen}.jpg`)
   },
   {
     id: "natal-ppim",

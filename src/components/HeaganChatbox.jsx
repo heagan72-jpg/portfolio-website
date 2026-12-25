@@ -127,8 +127,8 @@ export default function HeaganChatbox({ open, onClose, mood, setMood, question }
                   {m.actions.map((a, i) => (a.image
                     ? <button key={a.label} type="button" className="chat-card" style={{ '--i': i }} onClick={() => follow(a.to)}><img src={a.image} alt="" /><strong>{a.label}</strong><span>{a.note}</span></button>
                     : a.href
-                    ? <a key={a.label} className="btn btn-quiet" style={{ '--i': i }} href={a.href} target="_blank" rel="noreferrer">{a.label}</a>
-                    : <button key={a.label} type="button" className="btn btn-quiet" style={{ '--i': i }} onClick={() => follow(a.to)}>{a.label}</button>))}
+                    ? <a key={a.label} className="btn btn-quiet btn-text" style={{ '--i': i }} href={a.href} target="_blank" rel="noreferrer">{a.label}</a>
+                    : <button key={a.label} type="button" className="btn btn-quiet btn-text" style={{ '--i': i }} onClick={() => follow(a.to)}>{a.label}</button>))}
                 </div>
               )}
             </div>

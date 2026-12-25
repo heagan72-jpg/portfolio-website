@@ -32,6 +32,7 @@ export default function Aura() {
   useEffect(() => {
     const canvas = ref.current;
     const hero = canvas.closest('.hero');
+    const light = hero.querySelector('.hero-light');
     const gl = canvas.getContext('webgl', { antialias: false });
     if (!gl) return; // the CSS gradient behind the canvas stays visible
     const program = gl.createProgram();
@@ -64,8 +65,8 @@ export default function Aura() {
       if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; gl.viewport(0, 0, width, height); }
       lamp.x += (pointer.x - lamp.x) * 0.05;
       lamp.y += (pointer.y - lamp.y) * 0.05;
-      hero.style.setProperty('--mx', lamp.x.toFixed(3));
-      hero.style.setProperty('--my', lamp.y.toFixed(3));
+      light.style.setProperty('--mx', lamp.x.toFixed(3));
+      light.style.setProperty('--my', lamp.y.toFixed(3));
       gl.uniform2f(at.size, width, height);
       gl.uniform2f(at.lamp, 0.98 + lamp.x * 0.14, 1.3 - lamp.y * 0.16);
       gl.uniform2f(at.body, window.innerWidth < 900 ? 0.5 : 0.53, 0.52);

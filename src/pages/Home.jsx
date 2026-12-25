@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowDown, FileText, MessageCircle } from 'lucide-react';
 import Aura from '../components/Aura';
 import Footer from '../components/Footer';
 import Signature from '../components/Signature';
@@ -40,8 +41,8 @@ function Hero({ home, photos }) {
           <p className="hero-role">{home.mainHeadline}</p>
           <p className="hero-status">{home.statusBadgeText}</p>
           <div className="btn-row">
-            <Link to="/#projects" className="btn">See my projects</Link>
-            <Link to="/#contact" className="btn btn-quiet">Message me</Link>
+            <Link to="/#projects" className="btn">See my projects <ArrowDown size={20} aria-hidden="true" /></Link>
+            <Link to="/#contact" className="btn btn-quiet">Message me <MessageCircle size={20} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>
@@ -62,7 +63,7 @@ function About({ home }) {
           {words.map((word, i) => <span key={i} className="lit" style={{ '--i': i }}>{word} </span>)}
         </p>
         <ul className="tags" aria-label="What I do">{home.serviceTags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-        <a href={CV} target="_blank" rel="noreferrer" className="btn about-cv">Open my CV</a>
+        <a href={CV} target="_blank" rel="noreferrer" className="btn about-cv">Open my CV <FileText size={20} aria-hidden="true" /></a>
       </div>
     </section>
   );

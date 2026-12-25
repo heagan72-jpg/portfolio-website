@@ -35,46 +35,47 @@ export function usePhone() {
 // Writes a 0 to 1 value to the CSS variable --p on each scroll, without re-rendering React.
 // The value eases towards its target, so a stepped mouse wheel still gives smooth movement.
 // measure(rect, viewportHeight) returns the target. With `each`, it runs for every matching child instead.
+// All trackers share one frame: every position is read first, then every value is written.
+// Separate frames would make the browser work out all the styles again for each tracker.
+const trackers = new Set();
+let frame = 0;
+let last = 0;
+function update(now) {
+  frame = 0;
+  const ease = prefersStill() ? 1 : 1 - Math.exp(-Math.min(50, now - last || 16) / 90);
+  last = now;
+  const vh = window.innerHeight;
+  const jobs = [];
+  for (const { ref, measure, each, shown } of trackers) {
+    if (!ref.current) continue;
+    for (const node of each ? ref.current.querySelectorAll(each) : [ref.current]) {
+      jobs.push({ node, shown, target: clamp(measure(node.getBoundingClientRect(), vh)) });
+    }
+  }
+  let moving = false;
+  for (const { node, shown, target } of jobs) {
+    const from = shown.get(node) ?? target;
+    const gap = target - from;
+    const value = Math.abs(gap) < 0.0004 ? target : from + gap * ease;
+    if (value !== target) moving = true;
+    if (value === from && shown.has(node)) continue;
+    shown.set(node, value);
+    node.style.setProperty('--p', value.toFixed(4));
+  }
+  if (moving) queue();
+}
+const queue = () => { frame ||= requestAnimationFrame(update); };
+window.addEventListener('scroll', queue, { passive: true });
+window.addEventListener('resize', queue);
+// The body also changes height when cloud content arrives, not only on window resize
+new ResizeObserver(queue).observe(document.documentElement);
+
 export function useScrollProgress(ref, measure, each) {
   useEffect(() => {
-    let frame = 0;
-    let last = 0;
-    const shown = new Map();
-    const update = (now) => {
-      frame = 0;
-      const el = ref.current;
-      if (!el) return;
-      const ease = prefersStill() ? 1 : 1 - Math.exp(-Math.min(50, now - last || 16) / 90);
-      last = now;
-      const vh = window.innerHeight;
-      const targets = each ? el.querySelectorAll(each) : [el];
-      // Read every position first, then write, so the browser lays out once per frame
-      const next = [...targets].map((node) => clamp(measure(node.getBoundingClientRect(), vh)));
-      let moving = false;
-      targets.forEach((node, i) => {
-        const from = shown.get(node) ?? next[i];
-        const gap = next[i] - from;
-        const value = Math.abs(gap) < 0.0004 ? next[i] : from + gap * ease;
-        if (value !== next[i]) moving = true;
-        if (value === from && shown.has(node)) return;
-        shown.set(node, value);
-        node.style.setProperty('--p', value.toFixed(4));
-      });
-      if (moving) frame = requestAnimationFrame(update);
-    };
-    const queue = () => { frame ||= requestAnimationFrame(update); };
-    // The body also changes height when cloud content arrives, not only on window resize
-    const observer = new ResizeObserver(queue);
-    observer.observe(document.body);
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update(performance.now());
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', queue);
-      window.removeEventListener('resize', queue);
-    };
+    const tracker = { ref, measure, each, shown: new Map() };
+    trackers.add(tracker);
+    queue();
+    return () => { trackers.delete(tracker); };
   }, [ref, measure, each]);
 }
 
@@ -88,6 +89,25 @@ export const readingProgress = (rect, vh) => (vh * 0.8 - rect.top) / (rect.heigh
 export const sceneProgress = (rect, vh) => -rect.top / Math.max(1, rect.height - vh * 2);
 // 1 when the element is centred on screen, falling to 0 above and below
 export const centreProgress = (rect, vh) => 1 - Math.abs(rect.top + rect.height / 2 - vh / 2) / (vh * 0.42);
+
+// Tells the pen stroke under a menu where the chosen item is. Measured once per change, so scrolling stays free of it.
+export function useMarker(ref, chosen) {
+  useEffect(() => {
+    const menu = ref.current;
+    if (!menu) return;
+    const place = () => {
+      const item = menu.querySelector('[aria-current], [aria-pressed="true"]');
+      menu.classList.toggle('has-mark', Boolean(item));
+      if (!item) return;
+      menu.style.setProperty('--mark-x', `${item.offsetLeft}px`);
+      menu.style.setProperty('--mark-w', item.offsetWidth);
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(menu);
+    return () => observer.disconnect();
+  }, [ref, chosen]);
+}
 
 // Id of the section crossing the middle of the screen
 export function useActiveSection(ids, routeKey) {

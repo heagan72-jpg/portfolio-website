@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowRight, ArrowUpRight, Play, X } from 'lucide-react';
+import ProjectName from './ProjectName';
 import { useProjects } from '../context/ProjectsContext';
 import { isWebUrl, plain, roleLine, softwareFirst, thumb } from '../data/links';
-import { STORIES, SUMMARY, toneOf } from '../data/stories';
+import { STORIES, MASCOT, SUMMARY, toneOf } from '../data/stories';
 import { sceneProgress, usePhone, useScrollProgress, useStill } from '../hooks';
 
 const imagesOf = (p) => (p.images?.length ? p.images : [p.image]).filter(Boolean);
@@ -10,15 +12,15 @@ const imagesOf = (p) => (p.images?.length ? p.images : [p.image]).filter(Boolean
 function Caption({ project, results, children }) {
   return (
     <div className="caption">
-      <h3>{project.name}</h3>
+      <h3><ProjectName project={project} /></h3>
       <p className="caption-role">{roleLine(project)}</p>
       <p className="caption-text">{plain(project.overview)}</p>
       {results && project.keyResults?.some(Boolean) && (
         <ul className="caption-results">{project.keyResults.filter(Boolean).slice(0, 4).map((r, i) => <li key={r} style={{ '--i': i }}>{r}</li>)}</ul>
       )}
       <div className="btn-row">
-        <Link to={`/projects#${project.id}`} className="btn" aria-label={STORIES[project.id] ? `See how I built ${project.name}` : `View ${project.name}`}>{STORIES[project.id] ? 'See how I built it' : 'View project'}</Link>
-        {isWebUrl(project.liveUrl) && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-quiet" aria-label={`Open ${project.name}`}>Try {project.name}</a>}
+        <Link to={`/projects#${project.id}`} className="btn" aria-label={STORIES[project.id] ? `See how I built ${project.name}` : `View ${project.name}`}>{STORIES[project.id] ? 'See how I built it' : 'View project'} <ArrowRight size={20} aria-hidden="true" /></Link>
+        {isWebUrl(project.liveUrl) && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-quiet" aria-label={`Open ${project.name}`}>Try {project.name} <ArrowUpRight size={20} aria-hidden="true" /></a>}
         {children}
       </div>
     </div>
@@ -39,17 +41,18 @@ function Layers({ project, images }) {
   );
 }
 
-// Gutly's own calendar: the mascot stamps each day while the phone moves through the screens
+// Gutly's bathroom wall is its calendar: the mascot hops along and stamps a tile for each day
 function Phone({ project, images }) {
   return (
     <>
       <div className="stamps" aria-hidden="true">
-        {Array.from({ length: 28 }, (_, i) => <div key={i} style={{ '--i': i }}>{i + 1}<img src="/assets/gutly/mascot.svg" alt="" /></div>)}
+        {Array.from({ length: 28 }, (_, i) => <div key={i} style={{ '--i': i }}>{i + 1}<img src={MASCOT} alt="" /></div>)}
       </div>
       <Caption project={project} results />
       <div className="phone">
         <div className="phone-screen">{images.map((src, i) => <img key={i} src={src} alt="" style={{ '--i': i }} />)}</div>
       </div>
+      <img className="gut-pal" src={MASCOT} alt="" />
     </>
   );
 }
@@ -96,7 +99,7 @@ function Stage({ project, images }) {
   return (
     <>
       <Caption project={project}>
-        <button type="button" className="btn btn-quiet" onClick={() => { dialog.current.showModal(); film.current.play().catch(() => {}); }}>Watch the film</button>
+        <button type="button" className="btn btn-quiet" onClick={() => { dialog.current.showModal(); film.current.play().catch(() => {}); }}>Watch the film <Play size={20} aria-hidden="true" /></button>
       </Caption>
       <div className="stage" aria-hidden="true">
         <video ref={preview} src={video.preview} poster={video.poster} muted loop playsInline preload="none" tabIndex={-1} />
@@ -105,7 +108,7 @@ function Stage({ project, images }) {
       </div>
       <dialog ref={dialog} className="film-dialog" aria-label={`${project.name} film`} onClose={() => film.current.pause()}>
         <video ref={film} src={video.src} poster={video.poster} controls playsInline preload="none" />
-        <form method="dialog"><button className="btn">Close</button></form>
+        <form method="dialog"><button className="btn">Close <X size={20} aria-hidden="true" /></button></form>
       </dialog>
     </>
   );
@@ -190,12 +193,14 @@ function Tile({ project, scene }) {
   const inside = (
     <>
       <span className="tile-text">
-        <strong>{project.name}</strong>
+        <strong><ProjectName project={project} /></strong>
         <span>{SUMMARY[project.id] || roleLine(project)}</span>
       </span>
       <span className={`tile-pics ${phones ? 'is-phones' : software ? 'is-screen' : ''}`}>
         {imagesOf(project).slice(0, phones ? 3 : 1).map((src, i) => <img key={i} src={thumb(src)} alt="" loading="lazy" />)}
       </span>
+      {project.id === 'gutly' && <img className="tile-pal" src={MASCOT} alt="" />}
+      <span className="tile-go" aria-hidden="true">{scene ? <ArrowDown size={22} /> : <ArrowUpRight size={22} />}</span>
     </>
   );
   const className = `tile ${toneOf(project.id)}`;

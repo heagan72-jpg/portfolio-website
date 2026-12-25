@@ -1,11 +1,9 @@
 import React, { useRef, useState } from 'react';
 import Signature from './Signature';
 import { readingProgress, useScrollProgress } from '../hooks';
-import { FileText } from 'lucide-react';
-import { WhatsAppIcon, GitHubIcon, LinkedInIcon, InstagramIcon } from './SocialIcons';
+import { WhatsAppIcon } from './SocialIcons';
 import { CV, SOCIALS } from '../data/links';
 
-const ICONS = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon, Instagram: InstagramIcon, WhatsApp: WhatsAppIcon };
 const WHATSAPP_PHONE = import.meta.env.VITE_WHATSAPP_PHONE || '';
 
 export default function Footer() {
@@ -29,14 +27,13 @@ export default function Footer() {
           <p className="contact-lead">Have a project, a question or an event to shoot? WhatsApp opens with your message ready to send.</p>
           <ul className="socials">
             {SOCIALS.map(({ label, url }) => {
-              const Icon = ICONS[label];
               return (
                 <li key={label}>
-                  <a href={url} target="_blank" rel="noreferrer"><Icon className="w-5 h-5" /> {label}</a>
+                  <a href={url} target="_blank" rel="noreferrer">{label}</a>
                 </li>
               );
             })}
-            <li><a href={CV} target="_blank" rel="noreferrer"><FileText size={20} aria-hidden="true" /> My CV</a></li>
+            <li><a href={CV} target="_blank" rel="noreferrer">My CV</a></li>
           </ul>
         </div>
         <form onSubmit={handleSend}>
@@ -44,7 +41,7 @@ export default function Footer() {
           <input id="contactName" type="text" required pattern=".*\S.*" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
           <label htmlFor="contactMessage">Message</label>
           <textarea id="contactMessage" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} />
-          <button type="submit" className="btn"><WhatsAppIcon className="w-5 h-5" /> Open in WhatsApp</button>
+          <button type="submit" className="btn">Open in WhatsApp <WhatsAppIcon className="w-5 h-5" /></button>
         </form>
       </div>
       <p className="wrap copyright">© 2026 Wilyman Heagan</p>

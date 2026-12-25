@@ -4,7 +4,7 @@ import { Sun, Moon, Play, Pause, User, Briefcase, Code2, Mail } from 'lucide-rea
 import Signature from './Signature';
 import { useTheme } from '../context/ThemeContext';
 import { SECTIONS, SECTION_IDS } from '../data/links';
-import { pageProgress, setMotion, useActiveSection, useScrollProgress, useStill } from '../hooks';
+import { pageProgress, setMotion, useActiveSection, useMarker, useScrollProgress, useStill } from '../hooks';
 
 const WATCHED = ['top', ...SECTION_IDS];
 const ICONS = { about: User, projects: Briefcase, skills: Code2, contact: Mail };
@@ -16,10 +16,14 @@ export default function Navbar() {
   const motionLabel = still ? 'Turn animation on' : 'Turn animation off';
   const logoRef = useRef(null);
   const section = useActiveSection(WATCHED, pathname);
+  const active = pathname === '/projects' && section !== 'contact' ? 'projects' : section;
+  const navRef = useRef(null);
+  const tabsRef = useRef(null);
+  useMarker(navRef, active);
+  useMarker(tabsRef, active);
   useScrollProgress(logoRef, pageProgress);
   if (pathname.startsWith('/admin')) return null;
 
-  const active = pathname === '/projects' && section !== 'contact' ? 'projects' : section;
   // On the projects page, Contact stays on that page because the form is there too
   const hrefFor = (id) => (id === 'contact' && pathname === '/projects' ? '/projects#contact' : `/#${id}`);
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -33,7 +37,7 @@ export default function Navbar() {
             {/* Signs itself as you move down the page */}
             <span ref={logoRef}><Signature ghost /></span>
           </Link>
-          <nav className="site-nav" aria-label="Main">
+          <nav ref={navRef} className="site-nav" aria-label="Main">
             {SECTIONS.map(({ id, label }) => (
               <Link key={id} to={hrefFor(id)} aria-current={active === id ? 'true' : undefined}>{label}</Link>
             ))}
@@ -49,7 +53,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      <nav className="tab-bar" aria-label="Main">
+      <nav ref={tabsRef} className="tab-bar" aria-label="Main">
         {SECTIONS.map(({ id, label }) => {
           const Icon = ICONS[id];
           return (

@@ -24,8 +24,8 @@
 .buddy-body:hover .buddy-pose { translate: 0 -7px; }
 .buddy-body:active .buddy-pose { scale: 1.12 .84; }
 .is-dragging .buddy-pose { translate: 0 -14px !important; scale: 1.08 !important; }
-.buddy-pose img { position: absolute; left: 50%; bottom: 0; max-width: none; height: 88px; width: auto; translate: -50% 0; opacity: 0; scale: .7 .5; transform-origin: 50% 100%; transition: opacity .08s, scale .32s var(--spring); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
-.buddy-pose img.is-on { opacity: 1; scale: 1; }
+.buddy-pose img { position: absolute; left: 50%; bottom: 0; max-width: none; height: 88px; width: auto; translate: -50% 0; opacity: 0; scale: .7 .5; transform-origin: 50% 100%; transition: opacity .08s, scale .32s var(--spring); visibility: hidden; }
+.buddy-pose img.is-on { visibility: visible; opacity: 1; scale: 1; }
 .buddy-pose img:is(.pose-climb, .pose-sit) { height: 72px; }
 .buddy-pose img.pose-sit.is-on { animation: rumble .12s linear infinite; }
 .buddy-pose img.pose-drive { height: 96px; transform-origin: 50% 50%; transition: opacity .08s, scale .32s var(--spring), rotate .4s var(--spring); rotate: var(--heading, 180deg); }
@@ -57,25 +57,25 @@
 .speed-lines { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; animation: fade-through 1.5s both; }
 .speed-lines::before { content: ''; position: absolute; inset: -100% 0; background: repeating-linear-gradient(90deg, transparent 0 46px, var(--accent-color) 46px 48px, transparent 48px 131px, #d9252a 131px 135px, transparent 135px 190px); mask: repeating-linear-gradient(0deg, transparent 0 90px, #000 180px 240px, transparent 300px); opacity: .5; animation: lines .3s linear infinite; }
 
-.buddy-bubble { position: absolute; right: 0; bottom: calc(100% + 14px); width: max-content; max-width: 230px; min-height: 44px; padding: .6rem .95rem; border-radius: 10px 10px 2px 10px; background: var(--text-main); color: var(--bg-main); box-shadow: 0 0 0 1px var(--bg-main), 0 8px 24px rgba(0, 0, 0, .3); font-weight: 700; text-align: left; cursor: pointer; transform-origin: 90% 100%; animation: pop-in .45s var(--spring); }
-.is-left .buddy-bubble { right: auto; left: 0; border-radius: 10px 10px 10px 2px; transform-origin: 10% 100%; }
+.buddy-bubble { position: absolute; right: 0; bottom: calc(100% + 14px); width: max-content; max-width: 230px; min-height: 44px; padding: .6rem .95rem; border-radius: 22px 22px 4px 22px; background: var(--text-main); color: var(--bg-main); box-shadow: 0 0 0 1px var(--bg-main), 0 8px 24px rgba(0, 0, 0, .3); font-weight: 700; text-align: left; cursor: pointer; transform-origin: 90% 100%; animation: pop-in .45s var(--spring); }
+.is-left .buddy-bubble { right: auto; left: 0; border-radius: 22px 22px 22px 4px; transform-origin: 10% 100%; }
 
 .confetti { position: absolute; right: 30px; bottom: 70px; pointer-events: none; }
 .confetti i { position: absolute; width: 9px; height: 14px; background: var(--c); animation: confetti 2s cubic-bezier(.15, .7, .4, 1) var(--d) both; }
 .is-left .confetti { right: auto; left: 30px; scale: -1 1; }
 
 /* Chat panel: springs out of the character */
-.chat { position: fixed; z-index: 49; right: 12px; bottom: calc(66px + 106px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; width: min(400px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 66px - 106px - 76px)); overflow: hidden; border-radius: 6px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, .4); transform-origin: calc(100% - 30px) calc(100% + 50px); visibility: hidden; opacity: 0; transform: scale(.1) rotate(8deg); transition: transform .28s ease-in, opacity .2s, visibility 0s .28s; }
+.chat { position: fixed; z-index: 49; right: 12px; bottom: calc(66px + 106px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; width: min(400px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 66px - 106px - 76px)); overflow: hidden; border-radius: 26px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, .4); transform-origin: calc(100% - 30px) calc(100% + 50px); visibility: hidden; opacity: 0; transform: scale(.1) rotate(8deg); transition: transform .28s ease-in, opacity .2s, visibility 0s .28s; }
 .chat.is-open { visibility: visible; opacity: 1; transform: none; transition: transform .5s cubic-bezier(.3, 1.35, .5, 1), opacity .15s; }
 .chat-left .chat { right: auto; left: 12px; transform-origin: 30px calc(100% + 50px); }
-.chat-head { --text-main: #f4f2ee; --text-sub: #c9c5bd; --accent-color: #f4f2ee; --bg-box: rgba(255, 255, 255, .14); position: relative; display: flex; align-items: center; height: 84px; padding-right: .4rem; overflow: hidden; background: radial-gradient(circle at 42% -30%, #85827c, #3a3937 45%, #191919 90%); color: var(--text-main); }
+.chat-head { --bg-main: #191919; --text-main: #f4f2ee; --text-sub: #c9c5bd; --accent-color: #f4f2ee; --bg-box: rgba(255, 255, 255, .14); position: relative; display: flex; align-items: center; height: 84px; padding-right: .4rem; overflow: hidden; background: radial-gradient(circle at 42% -30%, #85827c, #3a3937 45%, #191919 90%); color: var(--text-main); }
 /* The helmeted driver leans in from the corner; the lamp warms up while an answer is on its way */
 .chat-face { align-self: stretch; position: relative; flex: none; width: 104px; }
 .chat-face img { position: absolute; left: 12px; top: 8px; width: 78px; max-width: none; transition: filter .5s, translate .5s cubic-bezier(.3, 1.35, .5, 1); }
 .is-busy .chat-face img { filter: brightness(1.25); translate: 4px -3px; }
 .chat-name { flex: 1; min-width: 0; line-height: 1.25; }
 .chat-name strong { display: block; font-family: var(--font-display); font-stretch: 112%; font-weight: 800; }
-.chat-name span { font-size: .85rem; color: var(--text-sub); }
+.chat-name span { white-space: nowrap; font-size: .8rem; color: var(--text-sub); }
 .chat-name strong { white-space: nowrap; }
 /* While he is busy, the wave takes the place of the status line */
 .is-busy .chat-name span { visibility: hidden; }
@@ -98,7 +98,7 @@
 .msg-actions.has-cards { flex-wrap: nowrap; margin-inline: -1rem; padding: 3px 1rem .5rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 1rem; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .has-cards .btn { flex: none; align-self: center; }
 .chat-card { flex: none; width: 148px; scroll-snap-align: start; text-align: left; cursor: pointer; animation: pop-in .4s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 70ms) both; }
-.chat-card img { width: 100%; height: 104px; margin-bottom: .45rem; object-fit: cover; object-position: 50% 15%; border-radius: 4px; background: var(--bg-box); }
+.chat-card img { width: 100%; height: 104px; margin-bottom: .45rem; object-fit: cover; object-position: 50% 15%; border-radius: 14px; background: var(--bg-box); }
 .chat-card strong { display: block; line-height: 1.2; }
 .chat-card span { font-size: .85rem; color: var(--text-sub); }
 .thinking { display: flex; gap: 6px; padding: 1rem; border-radius: 12px 12px 12px 2px; background: var(--bg-box); }
@@ -106,12 +106,13 @@
 .thinking i:nth-child(2) { animation-delay: .13s; }
 .thinking i:nth-child(3) { animation-delay: .26s; }
 .chat-chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0 1rem .8rem; }
-.chat-chips button { min-height: 40px; padding: .35rem .8rem; border: 2px solid var(--border-strong); border-radius: 6px; font-size: .95rem; font-weight: 600; cursor: pointer; }
-.chat-chips button:hover { background: var(--bg-box); }
+.chat-chips button { min-height: 40px; padding: .35rem .8rem; border-radius: 99px; background: var(--bg-box); font-size: .95rem; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; }
+.chat-chips button:hover { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.chat-chips button:active { transform: scale(.95); }
 .chat-form { display: flex; gap: .5rem; padding: .7rem; background: var(--bg-box); }
-.chat-form input { flex: 1; min-width: 0; padding: .65rem .9rem; font-size: 1rem; border: 2px solid var(--border-strong); border-radius: 6px; background: var(--bg-main); color: var(--text-main); }
-.chat-form .btn { width: 48px; padding: 0; }
-.chat-form .btn:disabled { opacity: .45; cursor: default; }
+.chat-form input { flex: 1; min-width: 0; padding: .65rem .9rem; font-size: 1rem; border: 2px solid transparent; border-radius: 99px; background: var(--bg-main); color: var(--text-main); }
+.chat-form input:focus { border-color: var(--text-main); outline: none; }
+.chat-form .btn { width: 48px; min-height: 48px; padding: 0; --disc: transparent; --disc-on: var(--on); }
 
 @media (min-width: 900px) {
   .buddy { --dock: 18px; }

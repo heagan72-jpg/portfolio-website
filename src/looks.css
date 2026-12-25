@@ -1,0 +1,117 @@
+/* One look per project, taken from the real thing. --paper, --ink and --pop are its colours, --face its lettering,
+   --wall the pattern behind it. --go colours its main button; the shapes of the buttons follow at the end. */
+.tone { --paper: #2b2a28; --ink: #f4f2ee; --pop: #ddd8ce; --face: var(--font-display); --face-w: 400; --face-ls: -.005em; --go: var(--ink); --go-on: var(--paper); }
+/* A bakery's gingham cloth and its order tickets */
+.tone-kitchen { --paper: #f7e2b8; --ink: #2a1910; --pop: #9c3f17; --face: 'Caprasimo', serif; --go: #b04a1c; --go-on: #fff6ea; --wall: linear-gradient(90deg, rgba(200, 100, 50, .13) 50%, transparent 0) 0 0 / 72px 72px, linear-gradient(rgba(200, 100, 50, .13) 50%, transparent 0) 0 0 / 72px 72px; }
+/* Lovi's flip board and its brick red */
+.tone-lovi { --paper: #a8432f; --ink: #fff6e9; --pop: #ffdcc7; --face: 'Newsreader', serif; --face-w: 500; }
+/* Gutly's tiled bathroom wall */
+.tone-gutly { --paper: #1c4536; --ink: #f4faf7; --pop: #8fd9b6; --face: 'Bagel Fat One', sans-serif; --go: #8fd9b6; --go-on: #10251c; --wall: linear-gradient(90deg, #265b47 4px, transparent 0) 0 0 / 76px 76px, linear-gradient(#265b47 4px, transparent 0) 0 0 / 76px 76px; }
+.is-xmas { --go: #c8323c; --go-on: #fff; }
+/* Sportlight's jersey logo, on a pickleball court */
+.tone-sport { --paper: #cbbdf6; --ink: #1e2a78; --pop: #3b2f9e; --face-w: 850; --face-ls: -.035em; --go: #fff; --go-on: #1e2a78; --wall: linear-gradient(90deg, transparent calc(50% - 3px), rgba(255, 255, 255, .55) 0 calc(50% + 3px), transparent 0) 0 100% / 100% 24% no-repeat, linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) 0 76% / 100% 6px no-repeat; }
+/* Festival banners and woven cloth */
+.tone-carnival { --paper: #f7ae2d; --ink: #2b1055; --pop: #860f27; --face: 'Shrikhand', serif; --go: #a3122e; --go-on: #fff3dc; }
+/* The award certificates in the photos */
+.tone-council { --paper: #dce9e4; --ink: #0e3b42; --pop: #0c6470; --face: 'Bodoni Moda', serif; --face-w: 700; --go: #0c6470; --go-on: #f6fbf9; --wall: repeating-radial-gradient(circle at 100% 0, transparent 0 11px, rgba(12, 100, 112, .1) 11px 12.5px); }
+/* Tartan and postage stamps, like the evening's own title card */
+.tone-natal { --paper: #8a1a25; --ink: #fff3e0; --pop: #f6d392; --face: 'Bodoni Moda', serif; --face-w: 700; --go: #fff3e0; --go-on: #8a1a25; --wall: linear-gradient(90deg, transparent 58px, rgba(16, 48, 34, .26) 0 84px, transparent 0 96px, rgba(246, 211, 146, .16) 0 98px, transparent 0) 0 0 / 124px 124px, linear-gradient(transparent 58px, rgba(16, 48, 34, .26) 0 84px, transparent 0 96px, rgba(246, 211, 146, .16) 0 98px, transparent 0) 0 0 / 124px 124px; }
+.tone-plain { --paper: var(--bg-box); --ink: var(--text-main); --pop: var(--accent-color); --face-w: 850; }
+
+/* Lettering */
+.tone :is(.tile-text strong, .caption h3, .project-text h2, .story h3), .skill-used a { font-family: var(--face); font-weight: var(--face-w); font-stretch: 100%; letter-spacing: var(--face-ls); font-synthesis: none; }
+.tone-sport :is(h2, h3, strong) i { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.14em; letter-spacing: -.02em; }
+.tone-natal :is(h2, h3, strong) i { display: block; margin-bottom: -.12em; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 1.5em; line-height: .9; letter-spacing: 0; color: var(--pop); }
+.flaps { display: inline-flex; gap: .07em; perspective: 5em; font-size: 1.25em; }
+.flaps span { position: relative; display: grid; place-items: center; width: .84em; height: 1.16em; border-radius: .1em; background: linear-gradient(#fffaf0 49%, #d3c3ab 49% 51%, #f3e8d5 51%); box-shadow: 0 .04em 0 #7c2c1d; color: #241a14; font-family: 'Newsreader', serif; line-height: 1; }
+.flaps b { font-weight: 500; }
+/* Each letter flips into place as its scene arrives, and again when you point at the tile */
+.scene .flaps span { transition: transform .5s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 90ms); }
+.scene:not(.is-behind-header) .flaps span { transform: rotateX(80deg); }
+.tile:hover .flaps span { animation: flap .5s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * 80ms) backwards; }
+@keyframes flap { from { transform: rotateX(-90deg); } }
+
+/* Kitchen: the words are an order ticket, torn off at the bottom */
+.tone-kitchen .caption-results li { display: flex; align-items: center; gap: .7rem; border-bottom: 2px dotted rgba(42, 25, 16, .35); }
+.tone-kitchen .caption-results li::before { content: ''; flex: none; width: 20px; height: 20px; border: 2px solid var(--pop); border-radius: 4px; background: linear-gradient(var(--pop), var(--pop)) center / 10px 10px no-repeat; }
+
+/* Lovi: the phones start in the blue night and warm up to Lovi's own red */
+.tone-lovi.scene .pin-pair { background: color-mix(in oklab, #a8432f calc(var(--q) * 100%), #22304f); }
+
+/* Gutly: snow and lights over the wall, and the mascot hopping from day to day */
+.pin-phone .gut-pal { position: absolute; z-index: 2; bottom: 5svh; right: calc(9vw + min(78svh, 780px) * .46 - 44px); width: clamp(120px, 15vw, 230px); --hop: sin(var(--p, 0) * 14 * 180deg); transform-origin: 50% 100%; transform: translateY(calc(max(var(--hop), -1 * var(--hop)) * -46px)) rotate(calc(sin(var(--p, 0) * 7 * 360deg) * 7deg)); will-change: transform; }
+/* The words stay in front of the snow */
+.pin-phone > .caption { z-index: 2; }
+.is-xmas .pin-phone::before { content: ''; position: absolute; z-index: 2; inset: 60px 0 auto; height: 60px; background: url(/assets/gutly/xmas/xmas-lights.svg) 0 0 / 200px auto repeat-x; pointer-events: none; }
+.is-xmas .pin-phone::after { content: ''; position: absolute; z-index: 1; inset: -240px 0 0; background: url(/assets/gutly/xmas/xmas-snow.svg); opacity: .85; pointer-events: none; animation: snow 14s linear infinite; }
+@keyframes snow { to { transform: translateY(240px); } }
+.tile-pal { position: absolute; left: clamp(.6rem, 1.4vw, 1.4rem); bottom: -8px; width: clamp(96px, 9vw, 140px); filter: drop-shadow(0 8px 8px rgba(6, 22, 15, .4)); transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); transform-origin: 50% 100%; }
+.tile:is(:hover, :focus-visible) .tile-pal { transform: translateY(-18px) scale(1.12) rotate(-6deg); }
+
+/* Sportlight: bunting over the court */
+.pin-film::before { content: ''; position: absolute; inset: 56px -300px auto 0; height: 104px; background: url(/assets/looks/bunting.svg) 0 0 / 360px auto repeat-x; will-change: transform; transform: translateX(calc(var(--p, 0) * -300px)); }
+
+/* Carnival: the photos hang between two woven bands that slide past each other */
+.tone-carnival .strips { position: relative; padding-block: 48px; }
+.tone-carnival .strips::before, .tone-carnival .strips::after { content: ''; position: absolute; inset: 0 -384px auto 0; height: 40px; background: url(/assets/looks/weave.svg) 0 0 / 96px 40px; will-change: transform; transform: translateX(calc(var(--p, 0) * -384px)); }
+.tone-carnival .strips::after { inset: auto 0 0 -384px; transform: translateX(calc(var(--p, 0) * 384px)); }
+
+/* Council: the photos sit in a certificate, with its seal */
+.tone-council .flip { position: relative; padding: clamp(14px, 2vw, 30px); background: #fdfcf6; border: 2px solid #0c6470; outline: 5px double #0c6470; outline-offset: -14px; box-shadow: 0 22px 44px rgba(14, 59, 66, .22); }
+.tone-council .flip::after { content: ''; position: absolute; right: -18px; bottom: -34px; width: clamp(84px, 9vw, 140px); aspect-ratio: 100 / 130; background: url(/assets/looks/seal.svg) center / contain no-repeat; transform: rotate(calc(8deg - var(--p, 0) * 16deg)); }
+
+/* ---------- Button shapes. The face is .btn::before, so cutting it never cuts the keyboard outline ---------- */
+/* Kitchen: a ticket with a stub to tear off */
+.tone-kitchen .btn { --disc: transparent; --disc-on: var(--on); --notch: radial-gradient(circle 8px at 100% 50%, transparent 97%, #000) 0 0 / 50% 100% no-repeat; border-radius: 6px; }
+.tone-kitchen .btn::before { background: linear-gradient(90deg, transparent calc(100% - 52px), var(--on) 0 calc(100% - 50px), transparent 0) 0 0 / 100% 9px, var(--fill); mask: radial-gradient(circle 8px at 0 50%, transparent 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat; }
+.tone-kitchen .btn > svg { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+.tone-kitchen .btn:is(:hover, :focus-visible) { rotate: -1.5deg; }
+.tone-kitchen .btn:is(:hover, :focus-visible) > svg { transform: translate(5px, 4px) rotate(24deg); }
+
+/* Lovi: a heart jumps out */
+.tone-lovi .btn::after { content: ''; position: absolute; right: 8px; top: -6px; width: 30px; height: 30px; background: url(/assets/lovi/heart.svg) center / contain; transform: translateY(16px) scale(0); transition: transform .45s cubic-bezier(.3, 1.9, .5, 1); }
+.tone-lovi .btn:is(:hover, :focus-visible)::after { transform: translateY(-8px) rotate(14deg); }
+
+/* Gutly: soft and squishy, with the app's snow on top at Christmas */
+.tone-gutly .btn { --disc: transparent; --disc-on: var(--on); border-radius: 18px; }
+.tone-gutly .btn:is(:hover, :focus-visible) { animation: squish .6s; }
+@keyframes squish { 25% { transform: scale(1.09, .86); } 50% { transform: scale(.95, 1.08); } 75% { transform: scale(1.03, .97); } }
+.is-xmas .btn:not(.btn-quiet)::before { background: url(/assets/gutly/xmas/xmas-snowcap.svg) 0 0 / 120px 16px repeat-x, var(--fill); }
+.is-xmas .btn:not(.btn-quiet) { padding-top: 12px; }
+
+/* Sportlight: a pickleball rolls from one end to the other */
+.tone-sport .btn { --ball: 40px; padding: 0 64px 0 24px; transition: padding .55s cubic-bezier(.4, 0, .2, 1), color .3s, transform .2s; }
+.tone-sport .btn::before { background: var(--fill); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.tone-sport .btn > svg { display: none; }
+.tone-sport .btn::after { content: ''; position: absolute; top: calc(50% - 20px); left: calc(100% - 46px); width: 40px; height: 40px; background: url(/assets/looks/ball.svg); transition: left .55s cubic-bezier(.4, 0, .2, 1), rotate .55s cubic-bezier(.4, 0, .2, 1); }
+.tone-sport .btn:is(:hover, :focus-visible) { color: var(--on); padding: 0 24px 0 64px; }
+.tone-sport .btn:is(:hover, :focus-visible)::after { left: 6px; rotate: -540deg; }
+
+/* Carnival: a banner that flutters */
+.tone-carnival .btn { --disc: transparent; --disc-on: var(--on); border-radius: 0; padding-right: 34px; }
+.tone-carnival .btn::before { clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%); transform-origin: 0 50%; }
+.tone-carnival .btn:is(:hover, :focus-visible)::before { animation: flutter .7s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: skewY(-1.5deg); } to { transform: skewY(2.5deg) scaleX(1.03); } }
+
+/* Council: a certificate line, stamped with a seal */
+.tone-council .btn { --rest: 19px; gap: 22px; padding-right: 16px; --disc: #d9a63a; --disc-on: #0e3b42; border-radius: 3px; }
+.tone-council .btn > svg { color: var(--disc-on); }
+.tone-council .btn:not(.btn-quiet)::before { outline: 1.5px solid var(--on); outline-offset: -6px; }
+
+/* Natal: a postage stamp */
+.tone-natal .btn { --disc: transparent; --disc-on: var(--on); --cut: 5px; border-radius: 0; padding-inline: 26px 22px; }
+.tone-natal .btn::before { inset: -3px; mask: linear-gradient(#000 0 0) center / calc(100% - 2 * var(--cut)) calc(100% - 2 * var(--cut)) no-repeat, radial-gradient(farthest-side, #000 97%, transparent) 0 0 / calc(2 * var(--cut)) calc(2 * var(--cut)) round; }
+.tone-natal .btn:is(:hover, :focus-visible) { rotate: -2.5deg; transform: scale(1.04); }
+
+@media (min-width: 900px) {
+  .tone-kitchen .caption { padding: 2.2rem 2.2rem 3.2rem; background: #fffdf7; will-change: transform; rotate: -1.6deg; mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% 100% / 22px 100%; }
+  .tone-council .flip img { height: min(70svh, 52vw); }
+}
+@media (max-width: 899px) {
+  .pin-phone .gut-pal { right: auto; left: 3vw; bottom: 84px; width: 27vw; }
+  .is-xmas .pin-phone::before { background-size: 150px auto; }
+  .pin-film::before { background-size: 230px auto; }
+  .tone-carnival .strips { padding-block: 34px; }
+  .tone-carnival .strips::before, .tone-carnival .strips::after { height: 28px; background-size: 67px 28px; }
+  .tone-council .flip::after { right: 6px; bottom: -40px; }
+}

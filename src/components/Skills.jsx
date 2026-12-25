@@ -5,7 +5,7 @@ import { LanguageLogo } from './LanguageLogos';
 import { USED_IN, toneOf } from '../data/stories';
 import { centreProgress, useScrollProgress } from '../hooks';
 
-// Each name stretches to full width as it crosses the middle of the screen
+// Each name grows to full size as it crosses the middle of the screen
 function UsedIn({ ids = [], projects }) {
   const used = projects.filter((p) => ids.includes(p.id));
   if (!ids.length) return null;
@@ -21,7 +21,7 @@ function UsedIn({ ids = [], projects }) {
 export default function Skills() {
   const { languages, projects } = useProjects();
   const ref = useRef(null);
-  useScrollProgress(ref, centreProgress, 'li');
+  useScrollProgress(ref, centreProgress, '.skill-word');
 
   return (
     <section id="skills" className="skills">
