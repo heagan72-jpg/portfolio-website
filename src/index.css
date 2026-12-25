@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@source not "../backup-before-redesign";
+/* The theme is a class on <html>; without this, dark: follows the operating system instead */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Roboto Flex', system-ui, sans-serif;
+    --font-display: 'Roboto Flex', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+    /* The site is black and white, like the portrait. Colour comes only from the projects and the driver. */
+    /* Dark: the studio with the lamp low */
+    --bg-main: #191919;
+    --bg-card: #232322;
+    --bg-box: #30302e;
+    --bg-nav: rgba(25, 25, 25, 0.95);
+    --text-main: #f4f2ee;
+    --text-sub: #c9c5bd;
+    --text-muted: #a19d95;
+    --border-strong: rgba(244, 242, 238, 0.42);
+    --border-medium: rgba(244, 242, 238, 0.22);
+    --border-subtle: rgba(244, 242, 238, 0.1);
+    --btn-primary-bg: #f4f2ee;
+    --btn-primary-text: #191919;
+    --shadow-retro: 0 2px 0 var(--border-medium);
+    --shadow-retro-btn: none;
+    --accent-color: #f4f2ee;
+  }
+
+  html.light {
+    /* Light: a print of the same photo */
+    --bg-main: #e6e6e4;
+    --bg-card: #f7f7f5;
+    --bg-box: #d5d5d2;
+    --bg-nav: rgba(230, 230, 228, 0.95);
+    --text-main: #191919;
+    --text-sub: #494846;
+    --text-muted: #5f5e5a;
+    --border-strong: rgba(25, 25, 25, 0.5);
+    --border-medium: rgba(25, 25, 25, 0.22);
+    --border-subtle: rgba(25, 25, 25, 0.1);
+    --btn-primary-bg: #191919;
+    --btn-primary-text: #f4f2ee;
+    --accent-color: #191919;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Theme Utility Classes */
+.theme-bg-main { background-color: var(--bg-main); }
+.theme-bg-card { background-color: var(--bg-card); }
+.theme-bg-box { background-color: var(--bg-box); }
+.theme-bg-nav { background-color: var(--bg-nav); }
+.theme-text-main { color: var(--text-main); }
+.theme-text-sub { color: var(--text-sub); }
+.theme-border-strong { border-color: var(--border-strong); }
+.theme-border-medium { border-color: var(--border-medium); }
+.theme-border-subtle { border-color: var(--border-subtle); }
+
+/* Retro-Modern Cards & Elevation */
+.retro-card {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.retro-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: calc(var(--shadow-retro) + 1px 1px 0px rgba(0,0,0,0.1));
+}
+
+/* Tactile Retro-Modern Interactive Buttons */
+.retro-btn {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-retro-btn);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px var(--border-strong);
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--border-strong);
+}
+
+/* Tactile Pill Tags */
+.retro-tag {
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 2px 2px 0px var(--border-strong);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+/* Subtle Retro Tech Blueprint Grid Background */
+.retro-grid-bg {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+/* Clean Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}

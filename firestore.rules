@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // UID of the only account that may write (Firebase console > Authentication > Users)
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'YOUR_ADMIN_UID';
+    }
+    
+    // Public read for portfolio showcase
+    // Write validation requires proper data structure
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+                            && request.resource.data.name is string 
+                            && request.resource.data.name.size() > 0
+                            && request.resource.data.name.size() < 120;
+      allow delete: if isAdmin();
+    }
+    
+    match /languages/{languageId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+                            && request.resource.data.name is string 
+                            && request.resource.data.name.size() > 0
+                            && request.resource.data.name.size() < 60;
+      allow delete: if isAdmin();
+    }
+
+    match /settings/homeContent {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Explicitly deny any access to unauthorized collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
